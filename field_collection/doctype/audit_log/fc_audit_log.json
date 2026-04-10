@@ -1,0 +1,141 @@
+{
+  "doctype": "DocType",
+  "name": "FC Audit Log",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "track_changes": 0,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "sort_field": "log_time",
+  "sort_order": "DESC",
+  "field_order": [
+    "naming_series",
+    "log_time",
+    "user",
+    "user_full_name",
+    "col1",
+    "action",
+    "doctype_ref",
+    "doc_name",
+    "center",
+    "section_detail",
+    "old_value",
+    "new_value",
+    "ip_address",
+    "device_id",
+    "extra_info"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "LOG-.YYYY.-.########"
+    },
+    {
+      "fieldname": "log_time",
+      "fieldtype": "Datetime",
+      "label": "وقت الحدث",
+      "reqd": 1,
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "user",
+      "fieldtype": "Link",
+      "label": "المستخدم",
+      "options": "User",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "user_full_name",
+      "fieldtype": "Data",
+      "label": "اسم المستخدم",
+      "read_only": 1
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "action",
+      "fieldtype": "Select",
+      "label": "الإجراء",
+      "options": "إنشاء\nتعديل\nحذف\nتسجيل دخول\nتسجيل خروج\nتفعيل جهاز\nإصدار سند\nمزامنة\nتحويل مالي\nإغلاق يومية\nاعتماد\nرفض",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "doctype_ref",
+      "fieldtype": "Data",
+      "label": "نوع المستند",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "doc_name",
+      "fieldtype": "Data",
+      "label": "رقم المستند",
+      "read_only": 1
+    },
+    {
+      "fieldname": "center",
+      "fieldtype": "Link",
+      "label": "المركز",
+      "options": "Collection Center",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_detail",
+      "fieldtype": "Section Break",
+      "label": "تفاصيل التغيير"
+    },
+    {
+      "fieldname": "old_value",
+      "fieldtype": "Long Text",
+      "label": "القيمة القديمة",
+      "read_only": 1
+    },
+    {
+      "fieldname": "new_value",
+      "fieldtype": "Long Text",
+      "label": "القيمة الجديدة",
+      "read_only": 1
+    },
+    {
+      "fieldname": "ip_address",
+      "fieldtype": "Data",
+      "label": "عنوان IP",
+      "read_only": 1
+    },
+    {
+      "fieldname": "device_id",
+      "fieldtype": "Data",
+      "label": "معرّف الجهاز",
+      "read_only": 1
+    },
+    {
+      "fieldname": "extra_info",
+      "fieldtype": "Text",
+      "label": "معلومات إضافية",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "مدير الصندوق",
+      "read": 1
+    },
+    {
+      "role": "الرقابة",
+      "read": 1
+    }
+  ]
+}

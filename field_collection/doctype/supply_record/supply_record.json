@@ -1,0 +1,220 @@
+{
+  "doctype": "DocType",
+  "name": "Supply Record",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "sort_field": "supply_date",
+  "sort_order": "DESC",
+  "field_order": [
+    "naming_series",
+    "supply_date",
+    "center",
+    "center_name",
+    "col1",
+    "collector",
+    "collector_name",
+    "collection_period_from",
+    "collection_period_to",
+    "section_amounts",
+    "total_collected",
+    "amount_supplied",
+    "difference",
+    "difference_reason",
+    "is_reconciled",
+    "section_receipts",
+    "receipt_count",
+    "receipt_ids",
+    "section_transfer",
+    "related_transfer",
+    "transfer_amount",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "SUP-.YYYY.-.####"
+    },
+    {
+      "fieldname": "supply_date",
+      "fieldtype": "Date",
+      "label": "تاريخ التوريد",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "center",
+      "fieldtype": "Link",
+      "label": "المركز",
+      "options": "Collection Center",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "center_name",
+      "fieldtype": "Data",
+      "label": "اسم المركز",
+      "fetch_from": "center.center_name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "collector",
+      "fieldtype": "Link",
+      "label": "المحصّل",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "collector_name",
+      "fieldtype": "Data",
+      "label": "اسم المحصّل",
+      "fetch_from": "collector.full_name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "collection_period_from",
+      "fieldtype": "Date",
+      "label": "فترة التحصيل من",
+      "reqd": 1
+    },
+    {
+      "fieldname": "collection_period_to",
+      "fieldtype": "Date",
+      "label": "إلى",
+      "reqd": 1
+    },
+    {
+      "fieldname": "section_amounts",
+      "fieldtype": "Section Break",
+      "label": "المبالغ"
+    },
+    {
+      "fieldname": "total_collected",
+      "fieldtype": "Currency",
+      "label": "إجمالي التحصيل",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount_supplied",
+      "fieldtype": "Currency",
+      "label": "المبلغ المورَّد",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "difference",
+      "fieldtype": "Currency",
+      "label": "الفرق",
+      "read_only": 1
+    },
+    {
+      "fieldname": "difference_reason",
+      "fieldtype": "Text",
+      "label": "سبب الفرق"
+    },
+    {
+      "fieldname": "is_reconciled",
+      "fieldtype": "Check",
+      "label": "تمت المطابقة",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_receipts",
+      "fieldtype": "Section Break",
+      "label": "السندات"
+    },
+    {
+      "fieldname": "receipt_count",
+      "fieldtype": "Int",
+      "label": "عدد السندات"
+    },
+    {
+      "fieldname": "receipt_ids",
+      "fieldtype": "Text",
+      "label": "أرقام السندات"
+    },
+    {
+      "fieldname": "section_transfer",
+      "fieldtype": "Section Break",
+      "label": "التحويل المرتبط"
+    },
+    {
+      "fieldname": "related_transfer",
+      "fieldtype": "Link",
+      "label": "سند التحويل",
+      "options": "Cash Transfer"
+    },
+    {
+      "fieldname": "transfer_amount",
+      "fieldtype": "Currency",
+      "label": "مبلغ التحويل",
+      "fetch_from": "related_transfer.amount",
+      "read_only": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "ملاحظات"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "مدير الصندوق",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    },
+    {
+      "role": "المدير المالي",
+      "read": 1,
+      "write": 1,
+      "submit": 1
+    },
+    {
+      "role": "المحاسب",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "مسؤول الإيرادات",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "الرقابة",
+      "read": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    }
+  ]
+}

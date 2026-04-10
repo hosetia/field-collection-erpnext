@@ -1,0 +1,90 @@
+{
+  "name": "Daily Closure",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "is_submittable": 1,
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "DC-.YYYY.-.####"
+    },
+    {
+      "fieldname": "center",
+      "fieldtype": "Link",
+      "label": "المركز",
+      "options": "Collection Center",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "closure_date",
+      "fieldtype": "Date",
+      "label": "تاريخ الإغلاق",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "total_receipts",
+      "fieldtype": "Int",
+      "label": "عدد السندات",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "label": "إجمالي المبالغ",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "collector",
+      "fieldtype": "Link",
+      "label": "المحصّل",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "closed_at",
+      "fieldtype": "Datetime",
+      "label": "وقت الإغلاق"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Field Collector",
+      "read": 1,
+      "create": 1,
+      "submit": 1
+    }
+  ],
+  "title_field": "closure_date",
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "doctype": "DocType"
+}

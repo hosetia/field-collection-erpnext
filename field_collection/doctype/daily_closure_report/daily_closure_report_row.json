@@ -1,0 +1,112 @@
+{
+  "doctype": "DocType",
+  "name": "Daily Closure Report Row",
+  "module": "Field Collection",
+  "istable": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "field_order": [
+    "center",
+    "center_name",
+    "total_receipts",
+    "total_amount",
+    "dina_small",
+    "dina_medium",
+    "dina_large",
+    "dina_khadar",
+    "qatira_inside",
+    "qatira_outside",
+    "sks",
+    "nafta",
+    "total_transferred",
+    "balance",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "center",
+      "fieldtype": "Link",
+      "label": "رقم المركز",
+      "options": "Collection Center",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "center_name",
+      "fieldtype": "Data",
+      "label": "اسم المركز",
+      "in_list_view": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_receipts",
+      "fieldtype": "Int",
+      "label": "إجمالي السندات",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "label": "المبلغ",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "dina_small",
+      "fieldtype": "Int",
+      "label": "دينا صغير"
+    },
+    {
+      "fieldname": "dina_medium",
+      "fieldtype": "Int",
+      "label": "دينا وسط"
+    },
+    {
+      "fieldname": "dina_large",
+      "fieldtype": "Int",
+      "label": "دينا كبير"
+    },
+    {
+      "fieldname": "dina_khadar",
+      "fieldtype": "Int",
+      "label": "دينا خضار"
+    },
+    {
+      "fieldname": "qatira_inside",
+      "fieldtype": "Int",
+      "label": "قاطرة داخل المحافظة"
+    },
+    {
+      "fieldname": "qatira_outside",
+      "fieldtype": "Int",
+      "label": "قاطرة خارج المحافظة"
+    },
+    {
+      "fieldname": "sks",
+      "fieldtype": "Int",
+      "label": "سكس"
+    },
+    {
+      "fieldname": "nafta",
+      "fieldtype": "Int",
+      "label": "نفطة"
+    },
+    {
+      "fieldname": "total_transferred",
+      "fieldtype": "Currency",
+      "label": "المحوّل"
+    },
+    {
+      "fieldname": "balance",
+      "fieldtype": "Currency",
+      "label": "الرصيد"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "ملاحظات"
+    }
+  ],
+  "permissions": []
+}

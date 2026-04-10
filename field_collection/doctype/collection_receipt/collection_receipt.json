@@ -1,0 +1,93 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2024-01-01 00:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "is_submittable": 1,
+  "field_order": [
+    "naming_series","client_receipt_id","local_receipt_id",
+    "col_r1","center","posting_date","posting_time",
+    "section_driver","driver_name","vehicle_type","col_d1","vehicle_number","trailer_number",
+    "section_cargo","cargo_type","invoice_number","col_c1","quantity","additional_data",
+    "section_route","route_from","route_to","col_ro1","route_fee","penalty_amount","penalty_reason",
+    "section_amounts","total_amount","cash_received","col_a1","office_amount",
+    "section_collector","collector","collector_name","col_co1","notes",
+    "section_geo","latitude","longitude","col_g1","gps_accuracy","outside_geofence",
+    "section_edit","is_edited","edit_history",
+    "section_sync","is_synced_mobile","sync_status"
+  ],
+  "fields": [
+    {"fieldname":"naming_series","fieldtype":"Series","label":"Naming Series","options":"RC-.YYYY.-"},
+    {"fieldname":"client_receipt_id","fieldtype":"Data","label":"معرّف السند (UUID)","unique":1,"read_only":1},
+    {"fieldname":"local_receipt_id","fieldtype":"Data","label":"رقم السند المحلي","read_only":1},
+    {"fieldname":"col_r1","fieldtype":"Column Break"},
+    {"fieldname":"center","fieldtype":"Link","label":"المركز","options":"Collection Center","reqd":1,"in_list_view":1},
+    {"fieldname":"posting_date","fieldtype":"Date","label":"تاريخ السند","reqd":1,"in_list_view":1},
+    {"fieldname":"posting_time","fieldtype":"Time","label":"وقت السند"},
+
+    {"fieldname":"section_driver","fieldtype":"Section Break","label":"بيانات السائق والسيارة"},
+    {"fieldname":"driver_name","fieldtype":"Data","label":"اسم السائق","reqd":1,"in_list_view":1},
+    {"fieldname":"vehicle_type","fieldtype":"Link","label":"نوع السيارة","options":"Vehicle Category","reqd":1},
+    {"fieldname":"col_d1","fieldtype":"Column Break"},
+    {"fieldname":"vehicle_number","fieldtype":"Data","label":"رقم السيارة","reqd":1},
+    {"fieldname":"trailer_number","fieldtype":"Data","label":"رقم المقطورة"},
+
+    {"fieldname":"section_cargo","fieldtype":"Section Break","label":"بيانات البضاعة"},
+    {"fieldname":"cargo_type","fieldtype":"Link","label":"نوع البضاعة","options":"Cargo Type"},
+    {"fieldname":"invoice_number","fieldtype":"Data","label":"رقم الفاتورة"},
+    {"fieldname":"col_c1","fieldtype":"Column Break"},
+    {"fieldname":"quantity","fieldtype":"Float","label":"الكمية"},
+    {"fieldname":"additional_data","fieldtype":"Small Text","label":"بيانات أخرى"},
+
+    {"fieldname":"section_route","fieldtype":"Section Break","label":"المسار والرسوم"},
+    {"fieldname":"route_from","fieldtype":"Link","label":"من","options":"City","reqd":1},
+    {"fieldname":"route_to","fieldtype":"Link","label":"إلى","options":"City","reqd":1},
+    {"fieldname":"col_ro1","fieldtype":"Column Break"},
+    {"fieldname":"route_fee","fieldtype":"Currency","label":"رسوم المسار","reqd":1},
+    {"fieldname":"penalty_amount","fieldtype":"Currency","label":"الغرامة","default":0},
+    {"fieldname":"penalty_reason","fieldtype":"Data","label":"سبب الغرامة"},
+
+    {"fieldname":"section_amounts","fieldtype":"Section Break","label":"المبالغ"},
+    {"fieldname":"total_amount","fieldtype":"Currency","label":"الإجمالي","reqd":1,"in_list_view":1},
+    {"fieldname":"cash_received","fieldtype":"Currency","label":"المستلم نقداً"},
+    {"fieldname":"col_a1","fieldtype":"Column Break"},
+    {"fieldname":"office_amount","fieldtype":"Currency","label":"المدخول للمكتب"},
+
+    {"fieldname":"section_collector","fieldtype":"Section Break","label":"المحصّل"},
+    {"fieldname":"collector","fieldtype":"Link","label":"المحصّل","options":"User","reqd":1},
+    {"fieldname":"collector_name","fieldtype":"Data","label":"اسم المحصّل","fetch_from":"collector.full_name","read_only":1},
+    {"fieldname":"col_co1","fieldtype":"Column Break"},
+    {"fieldname":"notes","fieldtype":"Small Text","label":"ملاحظات"},
+
+    {"fieldname":"section_geo","fieldtype":"Section Break","label":"الموقع الجغرافي"},
+    {"fieldname":"latitude","fieldtype":"Float","label":"خط العرض","precision":8},
+    {"fieldname":"longitude","fieldtype":"Float","label":"خط الطول","precision":8},
+    {"fieldname":"col_g1","fieldtype":"Column Break"},
+    {"fieldname":"gps_accuracy","fieldtype":"Float","label":"دقة GPS (متر)"},
+    {"fieldname":"outside_geofence","fieldtype":"Check","label":"خارج النطاق الجغرافي","read_only":1},
+
+    {"fieldname":"section_edit","fieldtype":"Section Break","label":"سجل التعديلات"},
+    {"fieldname":"is_edited","fieldtype":"Check","label":"تم التعديل","read_only":1},
+    {"fieldname":"edit_history","fieldtype":"Text","label":"سجل التعديلات","read_only":1},
+
+    {"fieldname":"section_sync","fieldtype":"Section Break","label":"المزامنة"},
+    {"fieldname":"is_synced_mobile","fieldtype":"Check","label":"مزامن من الموبايل","read_only":1,"default":1},
+    {"fieldname":"sync_status","fieldtype":"Select","label":"حالة المزامنة","options":"تم المزامنة\nيحتاج مراجعة\nمرفوض","default":"تم المزامنة","read_only":1}
+  ],
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "module": "Field Collection",
+  "name": "Collection Receipt",
+  "owner": "Administrator",
+  "permissions": [
+    {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"submit":1,"cancel":1,"amend":1},
+    {"role":"Field Collection Manager","read":1,"write":1,"create":1,"submit":1,"cancel":1},
+    {"role":"Field Collector","read":1,"write":1,"create":1,"submit":1}
+  ],
+  "search_fields": "driver_name,vehicle_number,local_receipt_id,client_receipt_id",
+  "sort_field": "posting_date",
+  "sort_order": "DESC",
+  "title_field": "local_receipt_id",
+  "track_changes": 1
+}

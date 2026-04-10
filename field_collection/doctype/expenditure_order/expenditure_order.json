@@ -1,0 +1,244 @@
+{
+  "doctype": "DocType",
+  "name": "Expenditure Order",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "field_order": [
+    "naming_series",
+    "order_date",
+    "order_number",
+    "col1",
+    "center",
+    "beneficiary",
+    "beneficiary_account",
+    "section_amounts",
+    "amount",
+    "amount_in_words",
+    "purpose",
+    "reference_receipts",
+    "section_approval",
+    "status",
+    "col2",
+    "requested_by",
+    "financial_manager_approval",
+    "general_manager_approval",
+    "financial_manager_note",
+    "general_manager_note",
+    "section_payment",
+    "payment_date",
+    "payment_reference",
+    "paid_by",
+    "notes",
+    "section_audit",
+    "audit_trail"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "label": "Naming Series",
+      "options": "EXP-.YYYY.-.####"
+    },
+    {
+      "fieldname": "order_date",
+      "fieldtype": "Date",
+      "label": "تاريخ أمر الصرف",
+      "reqd": 1,
+      "default": "Today",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "order_number",
+      "fieldtype": "Data",
+      "label": "الرقم المرجعي"
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "center",
+      "fieldtype": "Link",
+      "label": "المركز",
+      "options": "Collection Center",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "beneficiary",
+      "fieldtype": "Data",
+      "label": "جهة الصرف / المستفيد",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "beneficiary_account",
+      "fieldtype": "Data",
+      "label": "رقم الحساب"
+    },
+    {
+      "fieldname": "section_amounts",
+      "fieldtype": "Section Break",
+      "label": "المبلغ"
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "المبلغ",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount_in_words",
+      "fieldtype": "Data",
+      "label": "المبلغ كتابةً",
+      "read_only": 1
+    },
+    {
+      "fieldname": "purpose",
+      "fieldtype": "Text",
+      "label": "الغرض من الصرف",
+      "reqd": 1
+    },
+    {
+      "fieldname": "reference_receipts",
+      "fieldtype": "Small Text",
+      "label": "مقابل سندات (أرقام)"
+    },
+    {
+      "fieldname": "section_approval",
+      "fieldtype": "Section Break",
+      "label": "الاعتماد"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "الحالة",
+      "options": "مسودة\nبانتظار الاعتماد المالي\nبانتظار اعتماد المدير العام\nمعتمد\nمرفوض\nمدفوع",
+      "default": "مسودة",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col2",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "requested_by",
+      "fieldtype": "Link",
+      "label": "طلب بواسطة",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "financial_manager_approval",
+      "fieldtype": "Select",
+      "label": "اعتماد المدير المالي",
+      "options": "\nموافق\nمرفوض",
+      "read_only": 1
+    },
+    {
+      "fieldname": "general_manager_approval",
+      "fieldtype": "Select",
+      "label": "اعتماد المدير العام",
+      "options": "\nموافق\nمرفوض",
+      "read_only": 1
+    },
+    {
+      "fieldname": "financial_manager_note",
+      "fieldtype": "Small Text",
+      "label": "ملاحظة المدير المالي"
+    },
+    {
+      "fieldname": "general_manager_note",
+      "fieldtype": "Small Text",
+      "label": "ملاحظة المدير العام"
+    },
+    {
+      "fieldname": "section_payment",
+      "fieldtype": "Section Break",
+      "label": "بيانات الدفع"
+    },
+    {
+      "fieldname": "payment_date",
+      "fieldtype": "Date",
+      "label": "تاريخ الدفع"
+    },
+    {
+      "fieldname": "payment_reference",
+      "fieldtype": "Data",
+      "label": "مرجع الدفع"
+    },
+    {
+      "fieldname": "paid_by",
+      "fieldtype": "Link",
+      "label": "دفعه",
+      "options": "User"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "ملاحظات"
+    },
+    {
+      "fieldname": "section_audit",
+      "fieldtype": "Section Break",
+      "label": "سجل التدقيق"
+    },
+    {
+      "fieldname": "audit_trail",
+      "fieldtype": "Text",
+      "label": "سجل الإجراءات",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "مدير الصندوق",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    },
+    {
+      "role": "المدير المالي",
+      "read": 1,
+      "write": 1,
+      "submit": 1
+    },
+    {
+      "role": "مسؤول الصرف",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "الرقابة",
+      "read": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    }
+  ]
+}

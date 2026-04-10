@@ -1,0 +1,110 @@
+{
+  "name": "App Notification",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "NOTIF-.YYYY.-.####"
+    },
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "label": "عنوان التنبيه",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "body",
+      "fieldtype": "Text",
+      "label": "نص التنبيه",
+      "reqd": 1
+    },
+    {
+      "fieldname": "notification_type",
+      "fieldtype": "Select",
+      "label": "النوع",
+      "options": "info\nwarning\ndanger\nsuccess\ntransfer",
+      "default": "info",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "target",
+      "fieldtype": "Select",
+      "label": "الجمهور المستهدف",
+      "options": "all\ncenter\nuser",
+      "default": "all",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "target_center",
+      "fieldtype": "Link",
+      "label": "المركز المستهدف",
+      "options": "Collection Center",
+      "depends_on": "eval:doc.target=='center'"
+    },
+    {
+      "fieldname": "target_user",
+      "fieldtype": "Link",
+      "label": "المستخدم المستهدف",
+      "options": "User",
+      "depends_on": "eval:doc.target=='user'"
+    },
+    {
+      "fieldname": "is_mandatory",
+      "fieldtype": "Check",
+      "label": "إلزامي (لا يمكن تجاهله)",
+      "default": 0
+    },
+    {
+      "fieldname": "blocks_receipts",
+      "fieldtype": "Check",
+      "label": "يمنع إصدار السندات",
+      "default": 0
+    },
+    {
+      "fieldname": "sent_at",
+      "fieldtype": "Datetime",
+      "label": "وقت الإرسال"
+    },
+    {
+      "fieldname": "is_read",
+      "fieldtype": "Check",
+      "label": "مقروء",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Field Collector",
+      "read": 1
+    }
+  ],
+  "title_field": "title",
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "doctype": "DocType"
+}

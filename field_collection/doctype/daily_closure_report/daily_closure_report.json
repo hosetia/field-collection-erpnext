@@ -1,0 +1,179 @@
+{
+  "doctype": "DocType",
+  "name": "Daily Closure Report",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "is_submittable": 1,
+  "track_changes": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "sort_field": "report_date",
+  "sort_order": "DESC",
+  "field_order": [
+    "naming_series",
+    "report_date",
+    "period_label",
+    "col1",
+    "prepared_by",
+    "reviewed_by",
+    "section_center_rows",
+    "center_rows",
+    "section_totals",
+    "total_receipts",
+    "total_amount",
+    "total_transferred",
+    "balance",
+    "section_signatures",
+    "revenue_manager_sign",
+    "financial_manager_sign",
+    "reviewer_sign",
+    "general_manager_sign",
+    "notes"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "DCR-.YYYY.-.####"
+    },
+    {
+      "fieldname": "report_date",
+      "fieldtype": "Date",
+      "label": "تاريخ التقرير",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "period_label",
+      "fieldtype": "Data",
+      "label": "الفترة (مثال: مارس 2026)"
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "prepared_by",
+      "fieldtype": "Link",
+      "label": "أعده",
+      "options": "User"
+    },
+    {
+      "fieldname": "reviewed_by",
+      "fieldtype": "Link",
+      "label": "راجعه",
+      "options": "User"
+    },
+    {
+      "fieldname": "section_center_rows",
+      "fieldtype": "Section Break",
+      "label": "تفصيل المراكز"
+    },
+    {
+      "fieldname": "center_rows",
+      "fieldtype": "Table",
+      "label": "صفوف المراكز",
+      "options": "Daily Closure Report Row"
+    },
+    {
+      "fieldname": "section_totals",
+      "fieldtype": "Section Break",
+      "label": "الإجماليات"
+    },
+    {
+      "fieldname": "total_receipts",
+      "fieldtype": "Int",
+      "label": "إجمالي السندات",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_amount",
+      "fieldtype": "Currency",
+      "label": "إجمالي المبالغ",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_transferred",
+      "fieldtype": "Currency",
+      "label": "إجمالي المحوّل",
+      "read_only": 1
+    },
+    {
+      "fieldname": "balance",
+      "fieldtype": "Currency",
+      "label": "الرصيد المتبقي",
+      "read_only": 1
+    },
+    {
+      "fieldname": "section_signatures",
+      "fieldtype": "Section Break",
+      "label": "التوقيعات"
+    },
+    {
+      "fieldname": "revenue_manager_sign",
+      "fieldtype": "Data",
+      "label": "رئيس قسم الإيرادات"
+    },
+    {
+      "fieldname": "financial_manager_sign",
+      "fieldtype": "Data",
+      "label": "المدير المالي"
+    },
+    {
+      "fieldname": "reviewer_sign",
+      "fieldtype": "Data",
+      "label": "المراجعة"
+    },
+    {
+      "fieldname": "general_manager_sign",
+      "fieldtype": "Data",
+      "label": "المدير العام"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "ملاحظات"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    },
+    {
+      "role": "مدير الصندوق",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1
+    },
+    {
+      "role": "المدير المالي",
+      "read": 1,
+      "write": 1
+    },
+    {
+      "role": "المحاسب",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "مسؤول الإيرادات",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "الرقابة",
+      "read": 1
+    }
+  ]
+}

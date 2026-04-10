@@ -1,0 +1,66 @@
+{
+  "actions": [],
+  "autoname": "naming_series:",
+  "creation": "2024-01-01 00:00:00",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "naming_series","device_code","activation_code",
+    "col1","assigned_user","center","center_name",
+    "section_device","device_id","device_model","serial_number","mac_address","android_version",
+    "section_status","is_activated","activated_at","fcm_token",
+    "section_permissions","can_create_receipts","can_create_transfers","can_view_reports",
+    "can_close_daily","max_daily_receipts","max_single_receipt_amount",
+    "section_geo","center_lat","center_lng","center_radius",
+    "section_notes","notes"
+  ],
+  "fields": [
+    {"fieldname":"naming_series","fieldtype":"Series","label":"Naming Series","options":"DEV-.YYYY.-.####"},
+    {"fieldname":"device_code","fieldtype":"Data","label":"كود الجهاز (للسندات المحلية)","description":"حرف أو رقم يظهر في رقم السند المحلي","reqd":1},
+    {"fieldname":"activation_code","fieldtype":"Data","label":"كود التفعيل","reqd":1,"unique":1,"description":"كود أحادي الاستخدام يُعطى للمحصّل"},
+    {"fieldname":"col1","fieldtype":"Column Break"},
+    {"fieldname":"assigned_user","fieldtype":"Link","label":"المستخدم المعيّن","options":"User","reqd":1},
+    {"fieldname":"center","fieldtype":"Link","label":"المركز","options":"Collection Center","reqd":1},
+    {"fieldname":"center_name","fieldtype":"Data","label":"اسم المركز","fetch_from":"center.center_name","read_only":1},
+
+    {"fieldname":"section_device","fieldtype":"Section Break","label":"بيانات الجهاز"},
+    {"fieldname":"device_id","fieldtype":"Data","label":"Device ID","read_only":1},
+    {"fieldname":"device_model","fieldtype":"Data","label":"موديل الجهاز","read_only":1},
+    {"fieldname":"serial_number","fieldtype":"Data","label":"الرقم التسلسلي","read_only":1},
+    {"fieldname":"mac_address","fieldtype":"Data","label":"عنوان MAC","read_only":1},
+    {"fieldname":"android_version","fieldtype":"Data","label":"إصدار Android","read_only":1},
+
+    {"fieldname":"section_status","fieldtype":"Section Break","label":"حالة التفعيل"},
+    {"fieldname":"is_activated","fieldtype":"Check","label":"مفعّل","read_only":1},
+    {"fieldname":"activated_at","fieldtype":"Datetime","label":"وقت التفعيل","read_only":1},
+    {"fieldname":"fcm_token","fieldtype":"Small Text","label":"FCM Token","read_only":1},
+
+    {"fieldname":"section_permissions","fieldtype":"Section Break","label":"صلاحيات هذا الجهاز"},
+    {"fieldname":"can_create_receipts","fieldtype":"Check","label":"إصدار سندات التحصيل","default":1},
+    {"fieldname":"can_create_transfers","fieldtype":"Check","label":"إجراء التحويلات المالية","default":1},
+    {"fieldname":"can_view_reports","fieldtype":"Check","label":"عرض التقارير","default":1},
+    {"fieldname":"can_close_daily","fieldtype":"Check","label":"إغلاق اليومية","default":1},
+    {"fieldname":"max_daily_receipts","fieldtype":"Int","label":"حد أقصى للسندات اليومية (0=غير محدود)","default":0},
+    {"fieldname":"max_single_receipt_amount","fieldtype":"Currency","label":"حد أقصى لقيمة السند الواحد (0=غير محدود)","default":0},
+
+    {"fieldname":"section_geo","fieldtype":"Section Break","label":"النطاق الجغرافي"},
+    {"fieldname":"center_lat","fieldtype":"Float","label":"خط العرض (Latitude)","precision":8},
+    {"fieldname":"center_lng","fieldtype":"Float","label":"خط الطول (Longitude)","precision":8},
+    {"fieldname":"center_radius","fieldtype":"Float","label":"نصف القطر المسموح (متر)","default":500},
+
+    {"fieldname":"section_notes","fieldtype":"Section Break","label":"ملاحظات"},
+    {"fieldname":"notes","fieldtype":"Text","label":"ملاحظات"}
+  ],
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "module": "Field Collection",
+  "name": "Device Registration",
+  "owner": "Administrator",
+  "permissions": [
+    {"role":"System Manager","read":1,"write":1,"create":1,"delete":1},
+    {"role":"Field Collection Manager","read":1,"write":1,"create":1}
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "title_field": "device_code"
+}

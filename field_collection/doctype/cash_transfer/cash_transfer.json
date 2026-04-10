@@ -1,0 +1,129 @@
+{
+  "name": "Cash Transfer",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "is_submittable": 1,
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "TRF-.YYYY.-.####"
+    },
+    {
+      "fieldname": "from_user",
+      "fieldtype": "Link",
+      "label": "من المحصّل",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "from_user_name",
+      "fieldtype": "Data",
+      "label": "اسم المرسل",
+      "fetch_from": "from_user.full_name",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "to_user",
+      "fieldtype": "Link",
+      "label": "إلى",
+      "options": "User",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "to_user_name",
+      "fieldtype": "Data",
+      "label": "اسم المستلم",
+      "fetch_from": "to_user.full_name",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "المبلغ",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "transfer_date",
+      "fieldtype": "Date",
+      "label": "تاريخ التحويل",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "الحالة",
+      "options": "pending\ncompleted\ncancelled",
+      "default": "pending",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "from_device_id",
+      "fieldtype": "Data",
+      "label": "Device ID المرسل",
+      "read_only": 1
+    },
+    {
+      "fieldname": "from_latitude",
+      "fieldtype": "Float",
+      "label": "موقع المرسل (خط العرض)",
+      "precision": 8
+    },
+    {
+      "fieldname": "from_longitude",
+      "fieldtype": "Float",
+      "label": "موقع المرسل (خط الطول)",
+      "precision": 8
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "ملاحظات"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1
+    },
+    {
+      "role": "Field Collector",
+      "read": 1,
+      "create": 1,
+      "submit": 1
+    }
+  ],
+  "title_field": "naming_series",
+  "search_fields": "from_user_name,to_user_name",
+  "track_changes": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "doctype": "DocType"
+}

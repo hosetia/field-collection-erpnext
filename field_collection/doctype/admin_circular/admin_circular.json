@@ -1,0 +1,159 @@
+{
+  "doctype": "DocType",
+  "name": "Admin Circular",
+  "module": "Field Collection",
+  "autoname": "naming_series:",
+  "track_changes": 1,
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "engine": "InnoDB",
+  "sort_field": "issued_date",
+  "sort_order": "DESC",
+  "field_order": [
+    "naming_series",
+    "title",
+    "circular_number",
+    "issued_date",
+    "col1",
+    "issued_by",
+    "target_audience",
+    "priority",
+    "section_content",
+    "content",
+    "attachment",
+    "section_status",
+    "is_active",
+    "expiry_date",
+    "read_count"
+  ],
+  "fields": [
+    {
+      "fieldname": "naming_series",
+      "fieldtype": "Series",
+      "options": "CIR-.YYYY.-.####"
+    },
+    {
+      "fieldname": "title",
+      "fieldtype": "Data",
+      "label": "عنوان التعميم",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "circular_number",
+      "fieldtype": "Data",
+      "label": "رقم التعميم"
+    },
+    {
+      "fieldname": "issued_date",
+      "fieldtype": "Date",
+      "label": "تاريخ الإصدار",
+      "reqd": 1,
+      "in_list_view": 1,
+      "default": "Today"
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "issued_by",
+      "fieldtype": "Link",
+      "label": "صادر عن",
+      "options": "User"
+    },
+    {
+      "fieldname": "target_audience",
+      "fieldtype": "Select",
+      "label": "الجمهور المستهدف",
+      "options": "الكل\nمحصلون\nمشرفون\nمحاسبون\nمدراء",
+      "default": "الكل",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "priority",
+      "fieldtype": "Select",
+      "label": "الأولوية",
+      "options": "عادي\nمهم\nعاجل",
+      "default": "عادي",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "section_content",
+      "fieldtype": "Section Break",
+      "label": "محتوى التعميم"
+    },
+    {
+      "fieldname": "content",
+      "fieldtype": "Text Editor",
+      "label": "نص التعميم",
+      "reqd": 1
+    },
+    {
+      "fieldname": "attachment",
+      "fieldtype": "Attach",
+      "label": "مرفق"
+    },
+    {
+      "fieldname": "section_status",
+      "fieldtype": "Section Break",
+      "label": "الحالة"
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "نشط",
+      "default": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "expiry_date",
+      "fieldtype": "Date",
+      "label": "تاريخ الانتهاء"
+    },
+    {
+      "fieldname": "read_count",
+      "fieldtype": "Int",
+      "label": "عدد القراءات",
+      "read_only": 1,
+      "default": 0
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "مدير الصندوق",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "المدير المالي",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "مدير المركز",
+      "read": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Field Collector",
+      "read": 1
+    }
+  ]
+}

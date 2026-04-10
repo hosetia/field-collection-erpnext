@@ -1,0 +1,76 @@
+{
+  "name": "Transfer OTP",
+  "module": "Field Collection",
+  "autoname": "field:transfer_id",
+  "fields": [
+    {
+      "fieldname": "transfer_id",
+      "fieldtype": "Data",
+      "label": "Transfer ID",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "from_user",
+      "fieldtype": "Link",
+      "label": "المرسل",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "to_user",
+      "fieldtype": "Link",
+      "label": "المستلم",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "amount",
+      "fieldtype": "Currency",
+      "label": "المبلغ",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sender_otp_hash",
+      "fieldtype": "Password",
+      "label": "هاش كود المرسل",
+      "reqd": 1
+    },
+    {
+      "fieldname": "receiver_otp_hash",
+      "fieldtype": "Password",
+      "label": "هاش كود المستلم",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Datetime",
+      "label": "انتهاء الصلاحية",
+      "reqd": 1
+    },
+    {
+      "fieldname": "is_used",
+      "fieldtype": "Check",
+      "label": "مستخدم",
+      "default": 0
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "title_field": "transfer_id",
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "doctype": "DocType"
+}

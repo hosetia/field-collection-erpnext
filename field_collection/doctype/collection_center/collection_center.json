@@ -1,0 +1,87 @@
+{
+  "name": "Collection Center",
+  "module": "Field Collection",
+  "autoname": "field:center_name",
+  "fields": [
+    {
+      "fieldname": "center_name",
+      "fieldtype": "Data",
+      "label": "اسم المركز",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "center_name_en",
+      "fieldtype": "Data",
+      "label": "اسم المركز (إنجليزي)"
+    },
+    {
+      "fieldname": "manager",
+      "fieldtype": "Link",
+      "label": "مدير المركز",
+      "options": "User"
+    },
+    {
+      "fieldname": "col1",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "latitude",
+      "fieldtype": "Float",
+      "label": "خط العرض",
+      "precision": 8
+    },
+    {
+      "fieldname": "longitude",
+      "fieldtype": "Float",
+      "label": "خط الطول",
+      "precision": 8
+    },
+    {
+      "fieldname": "geofence_radius",
+      "fieldtype": "Float",
+      "label": "نطاق العمل (متر)",
+      "default": 500
+    },
+    {
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "label": "نشط",
+      "default": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "ملاحظات"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "Field Collection Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "Field Collector",
+      "read": 1
+    }
+  ],
+  "title_field": "center_name",
+  "creation": "2024-01-01 00:00:00",
+  "modified": "2024-01-01 00:00:00",
+  "modified_by": "Administrator",
+  "owner": "Administrator",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "doctype": "DocType"
+}
