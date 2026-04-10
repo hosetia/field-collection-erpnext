@@ -1,0 +1,14 @@
+include *.md
+include *.txt
+recursive-include field_collection *.css
+recursive-include field_collection *.csv
+recursive-include field_collection *.html
+recursive-include field_collection *.ico
+recursive-include field_collection *.js
+recursive-include field_collection *.json
+recursive-include field_collection *.md
+recursive-include field_collection *.png
+recursive-include field_collection *.py
+recursive-include field_collection *.svg
+recursive-include field_collection *.txt
+recursive-exclude field_collection *.pyc
